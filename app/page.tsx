@@ -1,65 +1,84 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
+import Link from 'next/link'
+import { createClient } from '@/lib/supabase/client'
+
+export default function LandingPage() {
+  async function handleTrackOnline() {
+    const supabase = createClient()
+    await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/auth/callback` },
+    })
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen flex flex-col items-center justify-center px-6" style={{ backgroundColor: '#0f172a' }}>
+      <div className="mb-12 text-center">
+        <h1 className="text-6xl font-black tracking-tighter" style={{ color: '#f59e0b' }}>
+          commit.
+        </h1>
+        <p className="mt-3 text-lg" style={{ color: '#94a3b8' }}>
+          your glow-up, documented.
+        </p>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-6 w-full max-w-2xl">
+        {/* Path A — Track online */}
+        <button
+          onClick={handleTrackOnline}
+          className="flex-1 group cursor-pointer rounded-2xl border p-8 text-left transition-all hover:scale-[1.02]"
+          style={{
+            backgroundColor: '#1e293b',
+            borderColor: '#0ea5e9',
+            boxShadow: '0 0 20px rgba(14,165,233,0.15)',
+          }}
+        >
+          <div className="mb-4 text-3xl">⚡</div>
+          <h2 className="text-xl font-bold mb-2" style={{ color: '#0ea5e9' }}>
+            Track online
+          </h2>
+          <p style={{ color: '#94a3b8' }}>
+            Sign in with Google to build habit streaks, log daily photos and journal entries, and watch your heatmap glow.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div
+            className="mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
+            style={{ backgroundColor: '#0ea5e9', color: '#0f172a' }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Get started →
+          </div>
+        </button>
+
+        {/* Path B — Print a tracker */}
+        <Link
+          href="/pdf"
+          className="flex-1 group rounded-2xl border p-8 text-left transition-all hover:scale-[1.02]"
+          style={{
+            backgroundColor: '#1e293b',
+            borderColor: '#f59e0b',
+            boxShadow: '0 0 20px rgba(245,158,11,0.15)',
+            textDecoration: 'none',
+          }}
+        >
+          <div className="mb-4 text-3xl">🖨️</div>
+          <h2 className="text-xl font-bold mb-2" style={{ color: '#f59e0b' }}>
+            Print a tracker
+          </h2>
+          <p style={{ color: '#94a3b8' }}>
+            No account needed. Fill out a quick form and download a printable heatmap PDF you can hand-fill every day.
+          </p>
+          <div
+            className="mt-6 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
+            style={{ backgroundColor: '#f59e0b', color: '#0f172a' }}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+            Generate PDF →
+          </div>
+        </Link>
+      </div>
+
+      <p className="mt-12 text-xs" style={{ color: '#475569' }}>
+        No tracking. No ads. Just your commitment.
+      </p>
+    </main>
+  )
 }
